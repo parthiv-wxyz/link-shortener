@@ -14,18 +14,25 @@ export const useLink = () => {
     try {
       const newLink = await apiCreateShortLink(originalUrl);
       setShortLink(newLink);
-    } catch (err: any) {
-      setError(err.message || "Failed to create short link");
+      return true;
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Failed to create short link");
+      return false;
     } finally {
       setLoading(false);
     }
   };
 
-  const copyToClipboard = () => {
+  const copyToClipboard = async () => {
     if (!shortLink) return;
-    navigator.clipboard.writeText(shortLink.shortUrl);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+
+    try {
+      await navigator.clipboard.writeText(shortLink.shortUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setError("Unable to copy link");
+    }
   };
 
   return {

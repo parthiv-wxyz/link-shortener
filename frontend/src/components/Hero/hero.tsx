@@ -1,4 +1,4 @@
-import LinkForm from '@/components/LinkForm/LinkForm'
+import LinkForm from "@/components/LinkForm/LinkForm";
 import "./hero.css";
 
 const Hero = () => {
@@ -11,9 +11,13 @@ const Hero = () => {
           </h1>
           <p className="items-center text-center text-lg text-[#4f4f4f]">
             Shorten links for free with Rb.gy powered by
-            <a href="https://rebrandly.com/" className="ml-1 underline [text-underline-position:from-font]">Rebrandly</a>
-            . Create short &
-            memorable links in seconds.
+            <a
+              href="https://rebrandly.com/"
+              className="ml-1 underline [text-underline-position:from-font]"
+            >
+              Rebrandly
+            </a>
+            . Create short & memorable links in seconds.
           </p>
           <div>
             <div>

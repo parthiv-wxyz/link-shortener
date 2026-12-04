@@ -14,9 +14,13 @@ const LinkForm: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!originalUrl) return;
-    createShortLink(originalUrl);
-    setOriginalUrl("");
+    const trimmedUrl = originalUrl.trim();
+
+    if (!trimmedUrl) return;
+
+    createShortLink(trimmedUrl).then((created) => {
+      if (created) setOriginalUrl("");
+    });
   };
 
   return (
@@ -29,12 +33,12 @@ const LinkForm: React.FC = () => {
             value={originalUrl}
             onChange={(e) => setOriginalUrl(e.target.value)}
             required
-            className="border-none bg-white p-2 rounded w-full"
+            className="border-none bg-white p-2 rounded w-full outline-none focus:ring-2 focus:ring-blue-500"
           />
           <button
             type="submit"
             disabled={loading}
-            className="shortenbtn bg-[#ecf0f2] text-white py-[9px] px-4.5 rounded hover:bg-blue-600 whitespace-nowrap"
+            className="shortenbtn bg-[#ecf0f2] text-white py-[9px] px-4.5 rounded hover:bg-blue-600 whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-60"
           >
             <span>{loading ? "Shortening..." : "Shorten for free"}</span>
           </button>
