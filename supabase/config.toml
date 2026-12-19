@@ -1,0 +1,16 @@
+project_id = "link-shortener"
+
+[api]
+enabled = true
+schemas = ["public"]
+extra_search_path = ["public"]
+max_rows = 1000
+
+[db]
+major_version = 17
+
+[functions.shorten]
+verify_jwt = false
+
+[functions.redirect]
+verify_jwt = false

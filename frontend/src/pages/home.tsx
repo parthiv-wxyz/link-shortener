@@ -1,15 +1,17 @@
-import Header from '@/components/Header/header'
-import Footer from '@/components/Footer/Footer'
-import Hero from '@/components/Hero/hero'
+import Header from "@/components/Header/header";
+import Hero from "@/components/Hero/hero";
+import Footer from "@/components/Footer/Footer";
 
-const home = () => {
+const Home = () => {
   return (
-    <div>
-        <Header />
-        <Footer />
+    <div className="min-h-screen flex flex-col bg-[#fafafa] text-zinc-950">
+      <Header />
+      <main className="flex-1 flex flex-col">
         <Hero />
+      </main>
+      <Footer />
     </div>
-  )
-}
+  );
+};
 
-export default home
+export default Home;
