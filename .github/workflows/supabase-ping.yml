@@ -1,0 +1,45 @@
+name: Supabase keep-alive ping
+
+on:
+  schedule:
+    # Twice daily, away from the top of the hour to reduce schedule delays.
+    - cron: "17 3,15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supabase-keep-alive
+  cancel-in-progress: true
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+
+    steps:
+      - name: Call the redirect function
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          url="${SUPABASE_URL%/}/functions/v1/redirect/__keep_alive__"
+          status="$(curl --silent --show-error \
+            --output /dev/null \
+            --write-out '%{http_code}' \
+            --header "apikey: $SUPABASE_PUBLISHABLE_KEY" \
+            --header "Authorization: Bearer $SUPABASE_PUBLISHABLE_KEY" \
+            --header 'Accept: application/json' \
+            "$url")"
+
+          # The slug is intentionally missing, so 404 is the expected response.
+          if [[ "$status" != "404" ]]; then
+            echo "Supabase ping returned HTTP $status"
+            exit 1
+          fi
+
+          echo "Supabase ping succeeded with the expected HTTP 404 response"
