@@ -27,7 +27,14 @@ jobs:
         run: |
           set -euo pipefail
 
-          url="${SUPABASE_URL%/}/functions/v1/redirect/__keep_alive__"
+          if [[ -z "${SUPABASE_URL:-}" || -z "${SUPABASE_PUBLISHABLE_KEY:-}" ]]; then
+            echo "Missing SUPABASE_URL or SUPABASE_PUBLISHABLE_KEY repository secret"
+            exit 1
+          fi
+
+          # The function accepts a slug through the query string and performs a
+          # read-only lookup. The slug is intentionally not a real link.
+          url="${SUPABASE_URL%/}/functions/v1/redirect?slug=__keep_alive__"
           status="$(curl --silent --show-error \
             --output /dev/null \
             --write-out '%{http_code}' \
@@ -36,7 +43,7 @@ jobs:
             --header 'Accept: application/json' \
             "$url")"
 
-          # The slug is intentionally missing, so 404 is the expected response.
+          # The fake slug is intentionally missing, so 404 is expected.
           if [[ "$status" != "404" ]]; then
             echo "Supabase ping returned HTTP $status"
             exit 1
